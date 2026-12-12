@@ -1,0 +1,182 @@
+---
+// Temporary review tool for comparing design directions.
+// Remove <DesignSwitcher /> from Base.astro (or set showDesignSwitcher=false)
+// once a direction is chosen, and hard-code the chosen defaults there.
+const themes = [
+  { id: 'noir', label: 'Noir', hint: 'Black, gold accents' },
+  { id: 'ivory', label: 'Ivory', hint: 'Warm white, gold accents' },
+  { id: 'contrast', label: 'Contrast', hint: 'White with black bands' },
+];
+const types = [
+  { id: 'grotesk', label: 'Modern', hint: 'Space Grotesk, uppercase' },
+  { id: 'serif', label: 'Editorial', hint: 'Cormorant serif headlines' },
+];
+---
+
+<div class="ds" data-ds>
+  <button class="ds-toggle" aria-expanded="false" aria-controls="ds-panel" data-ds-toggle>
+    <span class="dot" aria-hidden="true"></span> Design options
+  </button>
+  <div id="ds-panel" class="ds-panel" hidden data-ds-panel>
+    <p class="ds-title">Colour direction</p>
+    <div class="ds-group" role="radiogroup" aria-label="Colour direction">
+      {
+        themes.map((t) => (
+          <button role="radio" data-set="theme" data-value={t.id} title={t.hint}>
+            <span class={`sw sw-${t.id}`} aria-hidden="true" />
+            {t.label}
+          </button>
+        ))
+      }
+    </div>
+    <p class="ds-title">Typography</p>
+    <div class="ds-group" role="radiogroup" aria-label="Typography">
+      {
+        types.map((t) => (
+          <button role="radio" data-set="type" data-value={t.id} title={t.hint}>
+            <span class={`ty ty-${t.id}`} aria-hidden="true">
+              Aa
+            </span>
+            {t.label}
+          </button>
+        ))
+      }
+    </div>
+    <p class="ds-note">Review tool only — removed before launch.</p>
+  </div>
+</div>
+
+<style>
+  .ds {
+    position: fixed;
+    left: 1rem;
+    bottom: 1rem;
+    z-index: 60;
+    font-family: 'Space Grotesk Variable', system-ui, sans-serif;
+    font-size: 0.78rem;
+    color: #f3f0e9;
+  }
+  .ds-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid rgba(205, 159, 82, 0.6);
+    background: rgba(10, 10, 10, 0.88);
+    backdrop-filter: blur(8px);
+    color: inherit;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #cd9f52;
+  }
+  .ds-panel {
+    position: absolute;
+    bottom: calc(100% + 0.6rem);
+    left: 0;
+    width: 260px;
+    padding: 1rem;
+    border-radius: 14px;
+    background: rgba(14, 14, 14, 0.96);
+    border: 1px solid rgba(243, 240, 233, 0.14);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  }
+  .ds-title {
+    margin: 0 0 0.5rem;
+    color: rgba(243, 240, 233, 0.6);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 0.68rem;
+  }
+  .ds-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+  }
+  .ds-group button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.55rem 0.3rem;
+    border-radius: 10px;
+    border: 1px solid rgba(243, 240, 233, 0.14);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .ds-group button:hover {
+    border-color: rgba(205, 159, 82, 0.6);
+  }
+  .ds-group button[aria-checked='true'] {
+    border-color: #cd9f52;
+    background: rgba(205, 159, 82, 0.12);
+  }
+  .sw {
+    width: 34px;
+    height: 20px;
+    border-radius: 5px;
+    border: 1px solid rgba(243, 240, 233, 0.2);
+  }
+  .sw-noir {
+    background: linear-gradient(90deg, #0a0a0a 70%, #cd9f52 70%);
+  }
+  .sw-ivory {
+    background: linear-gradient(90deg, #f7f4ee 70%, #a87b33 70%);
+  }
+  .sw-contrast {
+    background: linear-gradient(90deg, #fff 45%, #0a0a0a 45%, #0a0a0a 75%, #cd9f52 75%);
+  }
+  .ty {
+    font-size: 1.15rem;
+    line-height: 20px;
+  }
+  .ty-grotesk {
+    font-family: 'Space Grotesk Variable', sans-serif;
+    font-weight: 600;
+  }
+  .ty-serif {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: 1.35rem;
+  }
+  .ds-note {
+    margin: 0;
+    color: rgba(243, 240, 233, 0.45);
+    font-size: 0.7rem;
+  }
+</style>
+
+<script>
+  const root = document.documentElement;
+  const toggle = document.querySelector<HTMLButtonElement>('[data-ds-toggle]')!;
+  const panel = document.querySelector<HTMLElement>('[data-ds-panel]')!;
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-ds] [data-set]');
+
+  const sync = () =>
+    buttons.forEach((b) => b.setAttribute('aria-checked', String(root.dataset[b.dataset.set!] === b.dataset.value)));
+  sync();
+
+  toggle.addEventListener('click', () => {
+    panel.hidden = !panel.hidden;
+    toggle.setAttribute('aria-expanded', String(!panel.hidden));
+  });
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const key = b.dataset.set!;
+      root.dataset[key] = b.dataset.value!;
+      try {
+        localStorage.setItem(`roha-${key}`, b.dataset.value!);
+      } catch {}
+      sync();
+    }),
+  );
+</script>

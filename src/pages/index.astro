@@ -1,0 +1,665 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import SplitTiles from '../components/SplitTiles.astro';
+import { services } from '../data/services';
+import { site, unsplash, unsplashSrcset } from '../data/site';
+
+const pillars = ['Strategy & Creation', 'Production', 'Compliance & Supply'] as const;
+const ticker = [
+  'Brand Strategy',
+  'Creative Direction',
+  'Formulation',
+  'Ingredient Sourcing',
+  'Packaging Design',
+  'Production',
+  'Quality Control',
+  'Compliance',
+  'Logistics',
+  'Global Distribution',
+];
+const steps = [
+  { title: 'Concept', text: 'Positioning, audience and commercial objectives define the brief.' },
+  { title: 'Creation', text: 'Fragrance, identity and packaging are developed in parallel.' },
+  { title: 'Production', text: 'Sourcing, maceration, filling and assembly under strict QC.' },
+  { title: 'Distribution', text: 'Regulatory handling, logistics and cross-border supply.' },
+];
+const hero = '1633793566189-8e9fe6f817fc';
+---
+
+<Base overlayHeader>
+  <!-- HERO -->
+  <section class="hero band-dark">
+    <div class="hero-media" aria-hidden="true">
+      <img
+        src={unsplash(hero, 1600, 75)}
+        srcset={unsplashSrcset(hero, [800, 1400, 2000])}
+        sizes="100vw"
+        alt=""
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+    <div class="container hero-inner">
+      <span class="eyebrow hero-in" style="--d:1">Fragrance development & manufacturing</span>
+      <h1 class="hero-title">
+        <span class="line"><span style="--d:2">From concept</span></span>
+        <span class="line"><span style="--d:3">to <em class="gold">shelf</em>,</span></span>
+        <span class="line"><span style="--d:4">with discipline.</span></span>
+      </h1>
+      <div class="hero-foot hero-in" style="--d:6">
+        <p class="lede">
+          We partner with brands to design, formulate and deliver fragrance products through structured processes,
+          technical expertise and controlled execution.
+        </p>
+        <div class="hero-ctas">
+          <a href="#services" class="btn btn--solid">Our services <span class="arrow">→</span></a>
+          <a href="/contact/" class="btn">Start a project</a>
+        </div>
+      </div>
+    </div>
+    <a href="#about" class="scroll-cue" aria-label="Scroll to about"><span></span></a>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      {
+        [0, 1].map(() => (
+          <div class="ticker-set">
+            {ticker.map((t) => (
+              <span>
+                {t}
+                <i>✦</i>
+              </span>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <div class="container about">
+      <div data-reveal>
+        <span class="eyebrow">About Roha</span>
+        <h2 class="about-title">
+          The strategic, creative and operational foundation behind <span class="gold">fragrance brands.</span>
+        </h2>
+      </div>
+      <div class="about-copy" data-reveal style="--d:2">
+        <p class="lede">
+          Roha Global is a fragrance development and manufacturing company operating across concept creation,
+          production and distribution.
+        </p>
+        <p>
+          From positioning and formulation to production, compliance and distribution, each stage is managed through
+          structured processes and technical oversight. We work in close partnership with brands to ensure that
+          concepts are realised with precision, consistency and commercial viability.
+        </p>
+        <ul class="pillars">
+          {
+            pillars.map((p, i) => (
+              <li>
+                <span class="gold">0{i + 1}</span>
+                {p}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section services">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">What we do</span>
+          <h2>Fourteen disciplines, one partner.</h2>
+        </div>
+        <div class="filters" role="toolbar" aria-label="Filter services">
+          <button class="chip is-active" data-filter="all">All</button>
+          {pillars.map((p) => <button class="chip" data-filter={p}>{p}</button>)}
+        </div>
+      </div>
+
+      <ul class="service-grid">
+        {
+          services.map((s, i) => (
+            <li class="service" data-pillar={s.pillar} data-reveal style={`--d:${i % 4}`}>
+              <article tabindex="0">
+                <div class="media">
+                  <Image
+                    src={s.image}
+                    alt=""
+                    widths={[360, 560, 800]}
+                    sizes="(max-width: 600px) 92vw, (max-width: 1100px) 46vw, 24vw"
+                    loading="lazy"
+                  />
+                  <div class="service-reveal">
+                    <p>
+                      {s.text} <span class="gold">{s.highlight}</span> {s.rest}
+                    </p>
+                  </div>
+                  <span class="service-num">{String(i + 1).padStart(2, '0')}</span>
+                </div>
+                <div class="service-meta">
+                  <span class="service-pillar">{s.pillar}</span>
+                  <h3>{s.title}</h3>
+                  <p class="service-text-mobile">
+                    {s.text} <span class="gold">{s.highlight}</span> {s.rest}
+                  </p>
+                </div>
+              </article>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section process band-dark">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">How we work</span>
+          <h2>Structured from brief to delivery.</h2>
+        </div>
+        <p class="lede">Every stage is managed through defined processes, technical oversight and clear ownership.</p>
+      </div>
+      <ol class="steps">
+        {
+          steps.map((s, i) => (
+            <li data-reveal style={`--d:${i}`}>
+              <span class="step-num">0{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- SPLIT -->
+  <SplitTiles
+    tiles={[
+      {
+        href: '/projects/',
+        label: 'Projects',
+        caption: 'A selection of fragrances and packaging developed with partner brands.',
+        image: '1709660274775-75c47120ec0c',
+      },
+      {
+        href: '/packaging/',
+        label: 'Packaging',
+        caption: 'Bottles and caps ready to brand, from boutique runs to scale.',
+        image: '1777791374978-52b551aa0f07',
+      },
+    ]}
+  />
+
+  <!-- CTA -->
+  <section class="section cta">
+    <div class="container cta-inner" data-reveal>
+      <span class="eyebrow">Start a conversation</span>
+      <h2>Looking for a reliable development partner?</h2>
+      <p class="lede">Prospective clients are invited to contact us to explore potential collaboration.</p>
+      <div class="hero-ctas">
+        <a href="/contact/" class="btn btn--solid">Contact us <span class="arrow">→</span></a>
+        <a href={`mailto:${site.email}`} class="btn">{site.email}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: flex-end;
+    color: #f3f0e9;
+    background: #0a0a0a;
+    overflow: hidden;
+  }
+  .hero-media {
+    position: absolute;
+    inset: 0;
+  }
+  .hero-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 60% 40%;
+    animation: kenburns 9s var(--ease) both;
+  }
+  .hero-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(10, 10, 10, 0.85) 0%, rgba(10, 10, 10, 0.35) 55%, rgba(10, 10, 10, 0.15) 100%),
+      linear-gradient(0deg, rgba(10, 10, 10, 0.75) 0%, transparent 45%);
+  }
+  @keyframes kenburns {
+    from {
+      transform: scale(1.12);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+  .hero-inner {
+    position: relative;
+    padding-top: calc(var(--header-h) + 3rem);
+    padding-bottom: clamp(4rem, 9vh, 7rem);
+  }
+  .hero-title {
+    margin: 1.5rem 0 2.5rem;
+    font-size: calc(clamp(2.9rem, 8.4vw, 8rem) * var(--display-scale));
+    line-height: 0.95;
+  }
+  .hero-title em {
+    font-style: normal;
+  }
+  [data-type='serif'] .hero-title em {
+    font-style: italic;
+  }
+  .line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.06em;
+  }
+  .line > span {
+    display: inline-block;
+    animation: rise 1.1s var(--ease) both;
+    animation-delay: calc(var(--d) * 110ms);
+  }
+  .hero-in {
+    animation: fade 1.2s var(--ease) both;
+    animation-delay: calc(var(--d) * 110ms);
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(105%);
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+  .hero-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+  .hero .lede {
+    color: rgba(243, 240, 233, 0.78);
+    margin: 0;
+  }
+  .hero .btn {
+    color: #f3f0e9;
+  }
+  .hero .btn--solid {
+    color: #0a0a0a;
+  }
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .scroll-cue {
+    position: absolute;
+    right: var(--pad);
+    bottom: 2rem;
+    width: 1px;
+    height: 64px;
+    background: rgba(243, 240, 233, 0.2);
+    overflow: hidden;
+  }
+  .scroll-cue span {
+    position: absolute;
+    inset: 0;
+    background: #cd9f52;
+    animation: cue 2.2s var(--ease) infinite;
+  }
+  @keyframes cue {
+    0% {
+      transform: translateY(-100%);
+    }
+    100% {
+      transform: translateY(100%);
+    }
+  }
+
+  /* TICKER */
+  .ticker {
+    border-block: 1px solid var(--line);
+    overflow: hidden;
+    padding: 1.15rem 0;
+    font-size: 0.8rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 40s linear infinite;
+  }
+  .ticker:hover .ticker-track {
+    animation-play-state: paused;
+  }
+  .ticker-set {
+    display: flex;
+  }
+  .ticker-set span {
+    display: inline-flex;
+    align-items: center;
+    gap: 2.5rem;
+    padding-right: 2.5rem;
+    white-space: nowrap;
+  }
+  .ticker i {
+    font-style: normal;
+    color: var(--gold);
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* ABOUT */
+  .about {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: clamp(2.5rem, 6vw, 7rem);
+    align-items: start;
+  }
+  .about-title {
+    margin-top: 1.25rem;
+    font-size: calc(clamp(2rem, 4vw, 3.6rem) * var(--display-scale));
+    line-height: 1.04;
+  }
+  .about-copy {
+    padding-top: 2.4rem;
+  }
+  .about-copy .lede {
+    color: var(--fg);
+    margin-bottom: 1.25rem;
+  }
+  .about-copy > p:not(.lede) {
+    color: var(--muted);
+  }
+  .pillars {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  .pillars li {
+    display: flex;
+    gap: 1.25rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.85rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: padding 0.5s var(--ease), color 0.3s;
+  }
+  .pillars li:hover {
+    padding-left: 0.75rem;
+  }
+
+  /* SERVICES */
+  .services {
+    padding-top: 0;
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .chip {
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: transparent;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 0.3s, background-color 0.3s, color 0.3s;
+  }
+  .chip:hover {
+    border-color: var(--gold);
+  }
+  .chip.is-active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--on-gold);
+  }
+  .service-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1.5rem, 2.4vw, 2.25rem) clamp(1rem, 1.6vw, 1.5rem);
+  }
+  .service[hidden] {
+    display: none;
+  }
+  .service article {
+    outline: none;
+  }
+  .service .media {
+    aspect-ratio: 4 / 5;
+    border-radius: 2px;
+  }
+  .service .media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.1s var(--ease), filter 0.8s var(--ease);
+  }
+  .service-num {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    color: #f3f0e9;
+    mix-blend-mode: difference;
+  }
+  .service-reveal {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    padding: 1.4rem;
+    background: linear-gradient(0deg, rgba(10, 10, 10, 0.92) 0%, rgba(10, 10, 10, 0.72) 55%, rgba(10, 10, 10, 0.2) 100%);
+    color: #f3f0e9;
+    opacity: 0;
+    transition: opacity 0.6s var(--ease);
+  }
+  .service-reveal p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    transform: translateY(18px);
+    transition: transform 0.7s var(--ease);
+  }
+  .service-reveal .gold {
+    color: #cd9f52;
+  }
+  .service article:hover .service-reveal,
+  .service article:focus-visible .service-reveal {
+    opacity: 1;
+  }
+  .service article:hover .service-reveal p,
+  .service article:focus-visible .service-reveal p {
+    transform: none;
+  }
+  .service article:hover .media :global(img),
+  .service article:focus-visible .media :global(img) {
+    transform: scale(1.07);
+    filter: grayscale(0.4);
+  }
+  .service-meta {
+    padding-top: 1rem;
+  }
+  .service-pillar {
+    display: block;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.45rem;
+  }
+  .service h3 {
+    transition: color 0.3s;
+  }
+  .service article:hover h3 {
+    color: var(--gold);
+  }
+  .service-text-mobile {
+    display: none;
+    margin: 0.6rem 0 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  /* PROCESS */
+  .process {
+    background: var(--surface);
+  }
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+  }
+  .steps li {
+    position: relative;
+    padding: 2rem 1.5rem 2rem 0;
+  }
+  .steps li::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    height: 1px;
+    width: 0;
+    background: var(--gold);
+    transition: width 0.8s var(--ease);
+  }
+  .steps li:hover::before {
+    width: 100%;
+  }
+  .step-num {
+    display: block;
+    font-family: var(--font-display);
+    font-size: calc(3.2rem * var(--display-scale));
+    line-height: 1;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    transition: transform 0.6s var(--ease);
+  }
+  .steps li:hover .step-num {
+    transform: translateY(-6px);
+  }
+  .steps h3 {
+    margin-bottom: 0.75rem;
+  }
+  .steps p {
+    color: var(--muted);
+    margin: 0;
+    max-width: 28ch;
+  }
+
+  /* CTA */
+  .cta-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem;
+  }
+  .cta-inner h2 {
+    max-width: 18ch;
+  }
+  .cta-inner .lede {
+    margin: 0;
+  }
+
+  @media (max-width: 1100px) {
+    .service-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 900px) {
+    .about {
+      grid-template-columns: 1fr;
+    }
+    .about-copy {
+      padding-top: 0;
+    }
+    .service-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .service-grid {
+      grid-template-columns: 1fr;
+    }
+    .service .media {
+      aspect-ratio: 3 / 2;
+    }
+    .steps {
+      grid-template-columns: 1fr;
+    }
+    .hero-ctas {
+      width: 100%;
+    }
+  }
+  /* Touch devices: no hover, so show service copy under the title. */
+  @media (hover: none) {
+    .service-reveal {
+      display: none;
+    }
+    .service-text-mobile {
+      display: block;
+    }
+  }
+</style>
+
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const items = document.querySelectorAll<HTMLElement>('.service[data-pillar]');
+  chips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      const f = chip.dataset.filter;
+      chips.forEach((c) => c.classList.toggle('is-active', c === chip));
+      items.forEach((el) => {
+        el.hidden = f !== 'all' && el.dataset.pillar !== f;
+        el.classList.add('is-in');
+      });
+    }),
+  );
+</script>

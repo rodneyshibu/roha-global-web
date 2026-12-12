@@ -1,0 +1,237 @@
+---
+import Logo from './Logo.astro';
+import { nav } from '../data/site';
+
+interface Props {
+  overlay?: boolean;
+}
+const { overlay = false } = Astro.props;
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<header class:list={['site-header', { 'is-overlay': overlay }]} data-header>
+  <div class="container bar">
+    <a href="/" class="brand" aria-label="Roha Global — home">
+      <Logo class="brand-logo" />
+    </a>
+
+    <nav class="nav-desktop" aria-label="Primary">
+      {
+        nav.slice(1).map((item) => (
+          <a href={item.href} class="link-line" aria-current={isActive(item.href) ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+      <span class="sr-only">Menu</span>
+      <span class="bars" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </div>
+
+  <div id="mobile-menu" class="mobile-menu band-dark" data-menu hidden>
+    <nav class="container" aria-label="Mobile">
+      {
+        nav.map((item, i) => (
+          <a href={item.href} style={`--i:${i}`} aria-current={isActive(item.href) ? 'page' : undefined}>
+            <span class="num">0{i + 1}</span>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    color: var(--fg);
+    transition:
+      background-color 0.5s var(--ease),
+      color 0.5s var(--ease),
+      box-shadow 0.5s var(--ease),
+      transform 0.5s var(--ease);
+  }
+  .site-header.is-overlay:not(.is-scrolled):not(.menu-open) {
+    color: #f3f0e9;
+  }
+  .site-header.is-scrolled {
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: saturate(140%) blur(14px);
+    -webkit-backdrop-filter: saturate(140%) blur(14px);
+    box-shadow: 0 1px 0 var(--line);
+  }
+  .site-header.is-hidden {
+    transform: translateY(-100%);
+  }
+  .bar {
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    position: relative;
+    z-index: 2;
+  }
+  .brand {
+    display: block;
+    width: clamp(150px, 16vw, 200px);
+  }
+  :global(.brand-logo) {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .nav-desktop {
+    display: flex;
+    gap: clamp(1.5rem, 3vw, 3rem);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .menu-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    padding: 0;
+  }
+  .bars {
+    position: relative;
+    display: block;
+    width: 26px;
+    height: 10px;
+    margin: auto;
+  }
+  .bars span {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1.5px;
+    background: currentColor;
+    transition: transform 0.45s var(--ease), top 0.45s var(--ease);
+  }
+  .bars span:first-child {
+    top: 0;
+  }
+  .bars span:last-child {
+    top: 8.5px;
+  }
+  .menu-open .bars span:first-child {
+    top: 4.25px;
+    transform: rotate(45deg);
+  }
+  .menu-open .bars span:last-child {
+    top: 4.25px;
+    transform: rotate(-45deg);
+  }
+  .menu-open {
+    color: var(--fg);
+  }
+
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: #0a0a0a;
+    color: #f3f0e9;
+    padding-top: calc(var(--header-h) + 2rem);
+    opacity: 0;
+    transition: opacity 0.45s var(--ease);
+  }
+  .menu-open .mobile-menu {
+    opacity: 1;
+  }
+  .menu-open .bar {
+    color: #f3f0e9;
+  }
+  .mobile-menu nav {
+    display: flex;
+    flex-direction: column;
+  }
+  .mobile-menu a {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid rgba(243, 240, 233, 0.14);
+    font-family: var(--font-display);
+    text-transform: var(--display-transform);
+    font-size: calc(2.3rem * var(--display-scale));
+    line-height: 1;
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s var(--ease), transform 0.6s var(--ease), color 0.3s;
+    transition-delay: calc(var(--i) * 60ms + 120ms);
+  }
+  .menu-open .mobile-menu a {
+    opacity: 1;
+    transform: none;
+  }
+  .mobile-menu a[aria-current='page'],
+  .mobile-menu a:hover {
+    color: #cd9f52;
+  }
+  .num {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: #cd9f52;
+  }
+
+  @media (max-width: 760px) {
+    .nav-desktop {
+      display: none;
+    }
+    .menu-toggle {
+      display: block;
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]')!;
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
+  const menu = document.querySelector<HTMLElement>('[data-menu]')!;
+
+  let lastY = window.scrollY;
+  const onScroll = () => {
+    const y = window.scrollY;
+    header.classList.toggle('is-scrolled', y > 24);
+    // Hide on scroll down, reveal on scroll up.
+    if (!header.classList.contains('menu-open')) {
+      header.classList.toggle('is-hidden', y > 320 && y > lastY);
+    }
+    lastY = y;
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const setOpen = (open: boolean) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      menu.hidden = false;
+      header.classList.remove('is-hidden');
+      requestAnimationFrame(() => requestAnimationFrame(() => header.classList.add('menu-open')));
+    } else {
+      header.classList.remove('menu-open');
+      setTimeout(() => {
+        if (!header.classList.contains('menu-open')) menu.hidden = true;
+      }, 450);
+    }
+  };
+  toggle.addEventListener('click', () => setOpen(!header.classList.contains('menu-open')));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && header.classList.contains('menu-open')) setOpen(false);
+  });
+</script>

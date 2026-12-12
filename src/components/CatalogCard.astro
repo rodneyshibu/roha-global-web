@@ -1,0 +1,112 @@
+---
+import { unsplash, unsplashSrcset } from '../data/site';
+
+interface Props {
+  href?: string;
+  image: string;
+  kicker: string;
+  title: string;
+  meta?: string;
+  detail?: string;
+  ratio?: string;
+  index?: number;
+}
+const { href, image, kicker, title, meta, detail, ratio = '4 / 5', index = 0 } = Astro.props;
+const Tag = href ? 'a' : 'article';
+---
+
+<Tag href={href} class="card hover-zoom" data-reveal style={`--d:${index % 4}`} tabindex={href ? undefined : 0}>
+  <div class="media" style={`aspect-ratio:${ratio}`}>
+    <img
+      src={unsplash(image, 700)}
+      srcset={unsplashSrcset(image, [400, 700, 1000])}
+      sizes="(max-width: 560px) 92vw, (max-width: 1000px) 46vw, 25vw"
+      alt=""
+      loading="lazy"
+      decoding="async"
+    />
+    {detail && <span class="detail">{detail}</span>}
+    {href && <span class="plus" aria-hidden="true">+</span>}
+  </div>
+  <div class="body">
+    <span class="kicker">{kicker}</span>
+    <h3>{title}</h3>
+    {meta && <span class="meta">{meta}</span>}
+  </div>
+</Tag>
+
+<style>
+  .card {
+    display: block;
+    outline: none;
+  }
+  .media {
+    border-radius: 2px;
+  }
+  .detail {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 2.5rem 1.2rem 1.1rem;
+    background: linear-gradient(0deg, rgba(10, 10, 10, 0.85), transparent);
+    color: #f3f0e9;
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    transform: translateY(100%);
+    transition: transform 0.6s var(--ease);
+  }
+  .plus {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 2.4rem;
+    height: 2.4rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #cd9f52;
+    color: #0a0a0a;
+    font-size: 1.3rem;
+    transform: scale(0.6) rotate(-90deg);
+    opacity: 0;
+    transition: transform 0.6s var(--ease), opacity 0.4s var(--ease);
+  }
+  .card:hover .detail,
+  .card:focus-visible .detail {
+    transform: none;
+  }
+  .card:hover .plus,
+  .card:focus-visible .plus {
+    transform: none;
+    opacity: 1;
+  }
+  .body {
+    padding-top: 1rem;
+  }
+  .kicker {
+    display: block;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+  h3 {
+    transition: color 0.3s;
+  }
+  .card:hover h3 {
+    color: var(--gold);
+  }
+  .meta {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  @media (hover: none) {
+    .detail {
+      transform: none;
+    }
+  }
+</style>

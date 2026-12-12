@@ -1,0 +1,176 @@
+---
+import Base from '../../layouts/Base.astro';
+import CatalogCard from '../../components/CatalogCard.astro';
+import { projects, type Project } from '../../data/catalog';
+import { unsplash, unsplashSrcset } from '../../data/site';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+const { project } = Astro.props as { project: Project };
+const idx = projects.findIndex((p) => p.slug === project.slug);
+const next = projects[(idx + 1) % projects.length];
+const more = projects.filter((p) => p.slug !== project.slug).slice(0, 4);
+const facts = [
+  ['Client', project.client],
+  ['Category', project.category],
+  ['Year', String(project.year)],
+  ['Scope', 'Strategy · Formulation · Packaging · Production'],
+];
+---
+
+<Base title={project.name} description={project.summary}>
+  <section class="page-hero">
+    <div class="container">
+      <a href="/projects/" class="back link-line">← All projects</a>
+      <h1>{project.name}</h1>
+      <p class="lede">{project.summary}</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="cover media">
+      <img
+        src={unsplash(project.image, 1600, 75)}
+        srcset={unsplashSrcset(project.image, [800, 1400, 2000])}
+        sizes="100vw"
+        alt=""
+        fetchpriority="high"
+      />
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container body">
+      <dl class="facts">
+        {
+          facts.map(([k, v]) => (
+            <div>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <div class="copy" data-reveal>
+        <h2>The brief</h2>
+        <p>
+          Placeholder copy. Describe the partner’s objectives, the market they were entering and the constraints of
+          the project — timelines, volumes, regulatory requirements and the brand story the fragrance needed to tell.
+        </p>
+        <h2>Our approach</h2>
+        <p>
+          Placeholder copy. Outline how strategy, formulation, packaging and production were coordinated: fragrance
+          direction and iterations, component selection, maceration and quality control, through to filling, assembly
+          and distribution.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="container gallery">
+    {
+      project.gallery.map((g) => (
+        <div class="media" data-reveal>
+          <img src={unsplash(g, 1000)} srcset={unsplashSrcset(g, [500, 1000, 1400])} sizes="(max-width: 760px) 100vw, 50vw" alt="" loading="lazy" />
+        </div>
+      ))
+    }
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Next project</span>
+          <h2><a href={`/projects/${next.slug}/`} class="link-line">{next.name} →</a></h2>
+        </div>
+      </div>
+      <ul class="more">
+        {
+          more.map((p, i) => (
+            <li>
+              <CatalogCard href={`/projects/${p.slug}/`} image={p.image} kicker={p.category} title={p.name} index={i} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .back {
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .cover {
+    aspect-ratio: 16 / 8;
+  }
+  .body {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+  .facts {
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+  .facts div {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  dt {
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  dd {
+    margin: 0.3rem 0 0;
+  }
+  .copy h2 {
+    font-size: calc(clamp(1.5rem, 2.4vw, 2.2rem) * var(--display-scale));
+    margin-bottom: 1rem;
+  }
+  .copy p {
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+    max-width: 62ch;
+  }
+  .gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .gallery .media {
+    aspect-ratio: 4 / 5;
+  }
+  .more {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+  @media (max-width: 900px) {
+    .body {
+      grid-template-columns: 1fr;
+    }
+    .more {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .cover {
+      aspect-ratio: 4 / 3;
+    }
+    .gallery {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

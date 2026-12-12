@@ -1,0 +1,122 @@
+---
+import Base from '../../layouts/Base.astro';
+import SplitTiles from '../../components/SplitTiles.astro';
+
+const capabilities = [
+  { title: 'Component sourcing', text: 'Bottles, caps, pumps and collars sourced to specification and brand standard.' },
+  { title: 'Decoration', text: 'Screen printing, hot foil, lacquering, frosting and metallisation.' },
+  { title: 'Secondary packaging', text: 'Rigid boxes, sleeves and inserts designed for protection and presence.' },
+  { title: 'Feasibility', text: 'Every concept checked for tooling, filling-line and supply chain compatibility.' },
+];
+---
+
+<Base title="Packaging" description="Perfume packaging from Roha Global — glass bottles, caps and custom decoration.">
+  <section class="page-hero">
+    <div class="container head">
+      <div>
+        <span class="eyebrow">Packaging</span>
+        <h1>Vessels that carry the brand.</h1>
+      </div>
+      <p class="lede">
+        Packaging concepts are developed to support brand positioning, product protection and manufacturing
+        feasibility. Design considerations include materials, functionality and supply chain compatibility.
+      </p>
+    </div>
+  </section>
+
+  <SplitTiles
+    tiles={[
+      {
+        href: '/packaging/bottles/',
+        label: 'Bottles',
+        caption: 'Extra flint and tinted glass, stock and bespoke profiles.',
+        image: '1720423514789-15a33e59fc81',
+      },
+      {
+        href: '/packaging/caps/',
+        label: 'Caps',
+        caption: 'Zamac, aluminium, surlyn and glass closures.',
+        image: '1777791374978-52b551aa0f07',
+      },
+    ]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">Capabilities</span>
+          <h2>From component to finished pack.</h2>
+        </div>
+      </div>
+      <ul class="caps">
+        {
+          capabilities.map((c, i) => (
+            <li data-reveal style={`--d:${i}`}>
+              <span class="n">0{i + 1}</span>
+              <h3>{c.title}</h3>
+              <p>{c.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .head {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2rem 4rem;
+    align-items: end;
+  }
+  .head .lede {
+    margin: 0;
+  }
+  .caps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .caps li {
+    background: var(--bg);
+    padding: 2rem 1.5rem 2.5rem;
+    transition: background-color 0.5s var(--ease);
+  }
+  .caps li:hover {
+    background: var(--gold-soft);
+  }
+  .n {
+    display: block;
+    color: var(--gold);
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    margin-bottom: 3rem;
+  }
+  .caps h3 {
+    margin-bottom: 0.75rem;
+  }
+  .caps p {
+    color: var(--muted);
+    margin: 0;
+  }
+  @media (max-width: 900px) {
+    .head {
+      grid-template-columns: 1fr;
+    }
+    .caps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .caps {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

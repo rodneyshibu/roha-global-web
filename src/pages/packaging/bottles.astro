@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import PackagingCatalog from '../../components/PackagingCatalog.astro';
+import { bottles } from '../../data/catalog';
+---
+
+<Base title="Glass Bottles" description="Perfume glass bottles from Roha Global — stock and custom shapes, finishes and neck sizes.">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Packaging / Bottles</span>
+      <h1>Glass bottles</h1>
+      <p class="lede">
+        Extra flint and tinted glass in stock and bespoke profiles, from 10 ml travel sizes to 200 ml decanters —
+        ready for spraying, lacquering, frosting or metallisation.
+      </p>
+    </div>
+  </section>
+  <PackagingCatalog current="bottles" items={bottles} />
+</Base>

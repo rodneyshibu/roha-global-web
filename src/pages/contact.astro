@@ -1,0 +1,257 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base title="Contact" description="Contact Roha Global to discuss a fragrance development or manufacturing project.">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Contact</span>
+      <h1>Let’s talk about your fragrance.</h1>
+    </div>
+  </section>
+
+  <section class="section contact">
+    <div class="container grid">
+      <aside class="info" data-reveal>
+        <p class="lede">
+          Prospective clients seeking a reliable development partner are invited to contact us to explore potential
+          collaboration.
+        </p>
+        <dl>
+          <div>
+            <dt>Email</dt>
+            <dd><a href={`mailto:${site.email}`} class="link-line">{site.email}</a></dd>
+          </div>
+          <div>
+            <dt>Enquiries</dt>
+            <dd>New brands, private label, packaging and production partnerships.</dd>
+          </div>
+          <div>
+            <dt>Confidentiality</dt>
+            <dd>All conversations are treated as confidential. NDAs available on request.</dd>
+          </div>
+        </dl>
+      </aside>
+
+      <!-- Not connected yet: submissions are not sent anywhere. -->
+      <form class="form" data-contact-form novalidate data-reveal style="--d:2">
+        <div class="row">
+          <label class="field">
+            <input name="name" autocomplete="name" placeholder=" " required />
+            <span>Name</span>
+          </label>
+          <label class="field">
+            <input name="company" autocomplete="organization" placeholder=" " />
+            <span>Company</span>
+          </label>
+        </div>
+        <div class="row">
+          <label class="field">
+            <input type="email" name="email" autocomplete="email" placeholder=" " required />
+            <span>Email</span>
+          </label>
+          <label class="field">
+            <input type="tel" name="phone" autocomplete="tel" placeholder=" " />
+            <span>Phone</span>
+          </label>
+        </div>
+        <fieldset class="interests">
+          <legend>I’m interested in</legend>
+          {
+            ['New fragrance', 'Private label', 'Packaging', 'Production', 'Other'].map((o) => (
+              <label class="pill">
+                <input type="checkbox" name="interest" value={o} />
+                <span>{o}</span>
+              </label>
+            ))
+          }
+        </fieldset>
+        <label class="field">
+          <textarea name="message" rows="5" placeholder=" "></textarea>
+          <span>Tell us about your project</span>
+        </label>
+        <div class="actions">
+          <button type="submit" class="btn btn--solid">Send enquiry <span class="arrow">→</span></button>
+          <p class="status" role="status" aria-live="polite" data-status></p>
+        </div>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact {
+    padding-top: 0;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: clamp(3rem, 7vw, 8rem);
+  }
+  .info .lede {
+    margin-bottom: 2.5rem;
+  }
+  dl {
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+  dl div {
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  dt {
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  dd {
+    margin: 0.35rem 0 0;
+    color: var(--muted);
+  }
+  dd a {
+    color: var(--fg);
+  }
+  .form {
+    display: grid;
+    gap: 1.75rem;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.75rem;
+  }
+  .field {
+    position: relative;
+    display: block;
+  }
+  .field input,
+  .field textarea {
+    width: 100%;
+    padding: 1.4rem 0 0.7rem;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+    font-size: 1.05rem;
+    border-radius: 0;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .field span {
+    position: absolute;
+    left: 0;
+    top: 1.3rem;
+    color: var(--muted);
+    pointer-events: none;
+    transform-origin: left top;
+    transition: transform 0.35s var(--ease), color 0.3s;
+  }
+  .field input:focus,
+  .field textarea:focus {
+    border-color: var(--gold);
+  }
+  .field input:focus + span,
+  .field input:not(:placeholder-shown) + span,
+  .field textarea:focus + span,
+  .field textarea:not(:placeholder-shown) + span {
+    transform: translateY(-1.25rem) scale(0.72);
+    color: var(--gold);
+    letter-spacing: 0.08em;
+  }
+  .field::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s var(--ease);
+  }
+  .field:focus-within::after {
+    transform: scaleX(1);
+  }
+  .interests {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  legend {
+    width: 100%;
+    margin-bottom: 0.9rem;
+    color: var(--muted);
+  }
+  .pill input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .pill span {
+    display: inline-block;
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 0.3s, background-color 0.3s, color 0.3s;
+  }
+  .pill:hover span {
+    border-color: var(--gold);
+  }
+  .pill input:checked + span {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--on-gold);
+  }
+  .pill input:focus-visible + span {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .status {
+    margin: 0;
+    color: var(--gold);
+    font-size: 0.9rem;
+  }
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  // Placeholder handler: the form is not wired to a backend yet.
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]')!;
+  const status = form.querySelector<HTMLElement>('[data-status]')!;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = form.elements.namedItem('name') as HTMLInputElement;
+    const email = form.elements.namedItem('email') as HTMLInputElement;
+    if (!name.value.trim() || !email.validity.valid || !email.value) {
+      status.textContent = 'Please add your name and a valid email.';
+      return;
+    }
+    status.textContent = 'Thank you — online enquiries are coming soon. Please email us in the meantime.';
+    form.reset();
+  });
+</script>

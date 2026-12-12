@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import PackagingCatalog from '../../components/PackagingCatalog.astro';
+import { caps } from '../../data/catalog';
+---
+
+<Base title="Caps" description="Perfume caps from Roha Global — zamac, aluminium, surlyn and glass, in custom finishes.">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Packaging / Caps</span>
+      <h1>Caps</h1>
+      <p class="lede">
+        Weighted zamac, anodised aluminium, surlyn and glass closures — finished in gold, black, silver or a colour
+        matched to your brand.
+      </p>
+    </div>
+  </section>
+  <PackagingCatalog current="caps" items={caps} />
+</Base>

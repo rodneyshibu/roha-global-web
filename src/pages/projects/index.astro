@@ -1,0 +1,142 @@
+---
+import Base from '../../layouts/Base.astro';
+import CatalogCard from '../../components/CatalogCard.astro';
+import { projects } from '../../data/catalog';
+
+const categories = [...new Set(projects.map((p) => p.category))];
+---
+
+<Base title="Projects" description="A selection of fragrance and packaging projects developed by Roha Global with partner brands.">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Selected work</span>
+      <h1>Projects</h1>
+      <p class="lede">
+        A selection of fragrances, private label programmes and packaging systems developed with partner brands. Many
+        engagements remain confidential — shown here with permission.
+      </p>
+    </div>
+  </section>
+
+  <div class="catbar">
+    <div class="container catbar-inner">
+      <span class="catbar-label">Categories</span>
+      <div class="chips" role="toolbar" aria-label="Filter projects">
+        <button class="chip is-active" data-filter="all">All</button>
+        {categories.map((c) => <button class="chip" data-filter={c}>{c}</button>)}
+      </div>
+    </div>
+  </div>
+
+  <section class="section catalog">
+    <div class="container">
+      <ul class="grid">
+        {
+          projects.map((p, i) => (
+            <li data-cat={p.category}>
+              <CatalogCard
+                href={`/projects/${p.slug}/`}
+                image={p.image}
+                kicker={`${p.category} · ${p.year}`}
+                title={p.name}
+                meta={p.client}
+                detail={p.summary}
+                index={i}
+              />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .catbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-block: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .catbar-inner {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding-block: 0.9rem;
+    overflow-x: auto;
+  }
+  .catbar-label {
+    flex: none;
+    padding-right: 1.5rem;
+    border-right: 1px solid var(--line);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .chips {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .chip {
+    flex: none;
+    padding: 0.5rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: transparent;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 0.3s, background-color 0.3s, color 0.3s;
+  }
+  .chip:hover {
+    border-color: var(--gold);
+  }
+  .chip.is-active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--on-gold);
+  }
+  .catalog {
+    padding-top: clamp(2.5rem, 5vw, 4rem);
+  }
+  .grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(2rem, 3vw, 3rem) clamp(1rem, 1.6vw, 1.5rem);
+  }
+  .grid li[hidden] {
+    display: none;
+  }
+  @media (max-width: 1000px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const items = document.querySelectorAll<HTMLElement>('[data-cat]');
+  chips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      chips.forEach((c) => c.classList.toggle('is-active', c === chip));
+      items.forEach((el) => {
+        el.hidden = chip.dataset.filter !== 'all' && el.dataset.cat !== chip.dataset.filter;
+        el.querySelector('[data-reveal]')?.classList.add('is-in');
+      });
+    }),
+  );
+</script>

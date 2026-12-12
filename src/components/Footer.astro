@@ -1,0 +1,108 @@
+---
+import { nav, site } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer band-dark">
+  <div class="container">
+    <div class="top">
+      <div class="intro">
+        <span class="eyebrow">Work with us</span>
+        <p class="pitch">
+          From concept to completion — strategy, formulation, packaging, production and distribution under one
+          disciplined partner.
+        </p>
+        <a href={`mailto:${site.email}`} class="mail link-line">{site.email}</a>
+      </div>
+      <nav class="links" aria-label="Footer">
+        {
+          nav.map((item) => (
+            <a href={item.href} class="link-line">
+              {item.label} <span aria-hidden="true">↗</span>
+            </a>
+          ))
+        }
+        <a href="/packaging/bottles/" class="link-line">Bottles <span aria-hidden="true">↗</span></a>
+        <a href="/packaging/caps/" class="link-line">Caps <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+
+    <p class="wordmark" aria-hidden="true">
+      <span>Roha</span><span class="gold">Global</span>
+    </p>
+
+    <div class="bottom">
+      <span>© {year} {site.name}. All rights reserved.</span>
+      <span>{site.tagline}</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--bg);
+    color: var(--fg);
+    border-top: 1px solid var(--line);
+    padding-top: clamp(4rem, 8vw, 6rem);
+    overflow: hidden;
+  }
+  .top {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 3rem;
+  }
+  .pitch {
+    margin-top: 1.25rem;
+    max-width: 40ch;
+    color: var(--muted);
+    font-size: 1.05rem;
+  }
+  .mail {
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+  }
+  .links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem 2rem;
+    align-content: start;
+    font-size: 0.8rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .links a {
+    justify-self: start;
+  }
+  .links span {
+    color: var(--gold);
+  }
+  .wordmark {
+    display: flex;
+    justify-content: space-between;
+    margin: clamp(3rem, 8vw, 6rem) 0 0;
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    font-size: clamp(3.4rem, 16.5vw, 17rem);
+    line-height: 0.82;
+    user-select: none;
+  }
+  .bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding: 1.75rem 0 2rem;
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    border-top: 1px solid var(--line);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  @media (max-width: 760px) {
+    .top {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
