@@ -18,7 +18,7 @@ const { title, description = site.description, overlayHeader = false } = Astro.p
 const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.tagline}`;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 
-// Design review switcher: set to false once a direction is picked.
+// Design review switcher (kept on for stakeholder feedback). Default look: Noir + Modern.
 const showDesignSwitcher = true;
 ---
 

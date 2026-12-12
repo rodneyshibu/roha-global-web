@@ -1,7 +1,6 @@
 ---
-// Temporary review tool for comparing design directions.
-// Remove <DesignSwitcher /> from Base.astro (or set showDesignSwitcher=false)
-// once a direction is chosen, and hard-code the chosen defaults there.
+// Review tool for comparing design directions (default: Noir + Modern).
+// Set showDesignSwitcher=false in Base.astro to retire it.
 const themes = [
   { id: 'noir', label: 'Noir', hint: 'Black, gold accents' },
   { id: 'ivory', label: 'Ivory', hint: 'Warm white, gold accents' },
@@ -42,7 +41,7 @@ const types = [
         ))
       }
     </div>
-    <p class="ds-note">Review tool only — removed before launch.</p>
+    <p class="ds-note">Default: Noir · Modern. Your choice is saved in this browser only.</p>
   </div>
 </div>
 

@@ -35,16 +35,17 @@ npm run preview    # serve dist/ locally
 - **Nav, email, tagline**: `src/data/site.ts`.
 - **Colours & typography tokens**: `src/styles/global.css`.
 
-## Design options (temporary)
+## Design options (for feedback)
 
-A floating **Design options** switcher lets reviewers compare:
+The default look is **Noir + Modern**: black background, gold accents, Space Grotesk headlines.
+A floating **Design options** button stays on the live site so reviewers can compare alternatives:
 
-- Colour direction: **Noir** (black + gold), **Ivory** (warm white + gold), **Contrast** (white with black bands)
-- Typography: **Modern** (Space Grotesk, uppercase) or **Editorial** (Cormorant Garamond serif headlines)
+- Colour direction: **Noir** (black + gold, default), **Ivory** (warm white + gold), **Contrast** (white with black bands)
+- Typography: **Modern** (Space Grotesk, uppercase, default) or **Editorial** (Cormorant Garamond serif headlines)
 
-You can also link straight to a combination, e.g. `/?theme=ivory&type=serif`.
-Once a direction is chosen, set the defaults on `<html>` in `src/layouts/Base.astro` and set
-`showDesignSwitcher = false` (or delete `src/components/DesignSwitcher.astro`).
+A reviewer's choice is remembered in their browser only; everyone else still sees the default.
+Share a specific combination with a link, e.g. `/?theme=ivory&type=serif` (back to default: `/?theme=noir&type=grotesk`).
+To retire the switcher later, set `showDesignSwitcher = false` in `src/layouts/Base.astro`.
 
 ## Deploy to Cloudflare Pages
 
